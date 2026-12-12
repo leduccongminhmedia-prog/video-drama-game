@@ -397,9 +397,10 @@ def write_timeline():
 def check_timeline():
     """after alignment: warn about images shown too long (the idea probably changed without a new image),
     stretches with no image, and the same image used twice"""
-    mx, gap = P.get('max_shot_s', 6.5), P.get('max_gap_s', 1.2); warns = []
+    # mot anh giu ca doan loi nen cho hien toi ~12s; co video nen thi khoang khong anh la gameplay, chi canh bao khi qua dai
+    mx, gap = P.get('max_shot_s', 12), P.get('max_gap_s', 1.2 if NOVID else 15); warns = []
     for s in SHOTS:
-        if s['e'] - s['a'] > mx: warns.append(f"anh {s['img']} hien {s['e'] - s['a']:.1f}s (> {mx}s): cau doi y thi them anh moi")
+        if s['e'] - s['a'] > mx: warns.append(f"anh {s['img']} hien {s['e'] - s['a']:.1f}s (> {mx}s): doan doi y thi them anh moi")
     cur = 0.0
     for s in SHOTS + [dict(a=B[-1] - P.get('tail', 1.6), e=0)]:
         if s['a'] - cur > gap: warns.append(f'{cur:.1f}s - {s["a"]:.1f}s khong co anh ({s["a"] - cur:.1f}s)' + (' -> giu anh truoc do' if NOVID else ' -> chi co gameplay'))

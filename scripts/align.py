@@ -33,9 +33,15 @@ def _vi_int(n):
         elif r>0: out+=2 if (h or out) else 1  # "le bay"
     return max(out,1)
 def _tok_syl(t):
-    m=re.fullmatch(r"(\d+)(?:[.,](\d+))?([A-Za-z%]*)",t)
+    if '_' in t.strip('_'):
+        # ten tai khoan kieu abyssal_mlbb: giong TTS doc ca dau "_" ("gach duoi" = 2 tieng)
+        parts=[p for p in t.split('_') if p]
+        return sum(_tok_syl(p) for p in parts)+2*(len(parts)-1)
+    # so: dau cham truoc dung 3 chu so la hang nghin (7.600, 12.600, 1.234.567);
+    # dau phay (hoac cham khong theo sau dung 3 chu so) la so le: 1,5 = "mot phay nam"
+    m=re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d+))?([A-Za-z%]*)",t)
     if m:
-        a,b,u=m.groups(); n=_vi_int(int(a)) if len(a)<=12 else len(a)
+        a,b,u=m.groups(); a=a.replace('.',''); n=_vi_int(int(a)) if len(a)<=12 else len(a)
         if b: n+=1+len(b)             # "phay" + tung chu so
         if u: n+=len(u) if u.isupper() else 1
         return n
@@ -43,8 +49,10 @@ def _tok_syl(t):
         if t.isalpha(): return len(t)   # VNG, CFL, GB...
         if any(c.isdigit() for c in t) and any(c.isalpha() for c in t):
             return sum(len(g) if g.isalpha() else _vi_int(int(g)) for g in re.findall(r'[A-Z]+|\d+', t))
+    if t.isascii() and t.isalpha() and len(t)>1 and not re.search(r'[aeiouyAEIOUY]',t):
+        return len(t)                   # viet thuong toan phu am (mlbb, gg): giong doc danh van tung chu
     return 1
-def nsyl(s): return sum(_tok_syl(t) for t in re.findall(r"\d+[.,]\d+[A-Za-z%]*|[\wÀ-ỹ]+",s))
+def nsyl(s): return sum(_tok_syl(t) for t in re.findall(r"\d+(?:[.,]\d+)*[A-Za-z%]*|[\wÀ-ỹ]+",s))
 def _dp_bounds(P, pos, w, rate, speech, t1, N):
     """Choose N-1 pause positions so each sentence's speech time ~ syllables*rate. None if impossible."""
     M=len(P); INF=1e18

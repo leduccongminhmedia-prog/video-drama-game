@@ -1,7 +1,7 @@
 # video-drama-game
 
 Dựng video Shorts dọc 1080×1920, dài khoảng 1 phút 45 giây, về chủ đề hot hoặc drama gần đây của **một game bất kỳ**.
-Thư mục này là một Claude skill (`SKILL.md`): bảo Claude "đọc repo này", nó sẽ hỏi bạn làm game gì, tự tìm drama, viết lời, tìm nhiều ảnh sát lời (ưu tiên ảnh chụp bình luận người chơi), mỗi ý một ảnh, không trùng ảnh, rồi dựng video.
+Thư mục này là một Claude skill (`SKILL.md`): bảo Claude "đọc repo này", nó sẽ hỏi bạn làm game gì, tự tìm drama, viết lời, tìm ảnh sát lời (ưu tiên ảnh chụp bình luận người chơi), mỗi đoạn lời một ảnh sát ý nhất, không trùng ảnh, rồi dựng video.
 
 Tách ra từ [edit-video-nhanh](https://github.com/leduccongminhmedia-prog/edit-video-nhanh) (bản riêng cho CFL).
 
@@ -19,12 +19,13 @@ python3 scripts/compose.py du_an/thu/project.json test 0 5 10   # xem thử khun
 
 ## Khác với repo gốc
 
-- **Không gắn một game**: SKILL.md viết lại cho mọi game: hỏi tên game, tự tìm drama trong 30 ngày gần nhất, lời 380–410 tiếng (khoảng 1 phút 45), bảng câu → ảnh, 28–40 ảnh, mỗi ý một ảnh.
+- **Không gắn một game**: SKILL.md viết lại cho mọi game: hỏi tên game, tự tìm drama trong 30 ngày gần nhất, lời 380–410 tiếng (khoảng 1 phút 45), bảng đoạn → ảnh, khoảng 12–16 ảnh, mỗi đoạn một ảnh sát ý nhất.
 - **Bỏ kho ảnh CFL / Free Fire** (`assets/cu`, `moi`, `trung`, `ff`, khoảng 46 MB) và **bỏ kho video nền** (`assets/video_nen`, khoảng 87 MB). Chỉ giữ font và nhạc nền.
 - **Video nền theo từng chủ đề**: người dùng gửi video gameplay cho mỗi video, đặt trong thư mục dự án (`"video": "nen.mp4"`). Không có thì dựng chỉ bằng ảnh.
 - **Chế độ chỉ ảnh** `"video": "none"` (mặc định): nền là ảnh đang hiện làm mờ, giữa hai ảnh thì giữ ảnh trước.
 - **Chặn trùng ảnh**: `kiem_tra.py` báo lỗi và dừng dựng khi một ảnh dùng hai lần hoặc hai file giống nhau (so bằng dHash, bắt cả resize, đổi định dạng). Công cụ riêng `scripts/anh_trung.py`.
-- **Cảnh báo mật độ ảnh** sau bước căn câu: ảnh hiện quá 6,5 giây, đoạn quá 1,2 giây không có ảnh.
+- **Cảnh báo mật độ ảnh** sau bước căn câu: ảnh hiện quá 12 giây, đoạn không có ảnh quá 1,2 giây (chỉ ảnh) hoặc quá 15 giây (có video nền).
+- **Căn câu đúng cách đọc**: tên có dấu gạch dưới (`abyssal_mlbb`) tính cả "gạch dưới", chữ viết thường toàn phụ âm (`mlbb`) tính theo đánh vần, số `7.600` hiểu là bảy nghìn sáu trăm (dấu chấm hàng nghìn), `1,5` là số lẻ.
 - **Che tên người bình luận**: `scripts/che_ten.py`.
 
 ## Sửa lỗi nhỏ so với repo gốc
