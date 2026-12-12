@@ -1,0 +1,11 @@
+du_an/
+render/
+__pycache__/
+*.pyc
+*.wav
+output.mp4
+.DS_Store
+*.mp4
+*.mov
+*.mkv
+*.webm

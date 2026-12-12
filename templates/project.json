@@ -1,0 +1,109 @@
+{
+ "game": "Tên game",
+ "video": "none",
+ "voice": "voice.wav",
+ "music": "music.wav",
+ "music_gain": 0.2,
+ "align": "align.json",
+ "subs": "subs.ass",
+ "workdir": "render",
+ "output": "output.mp4",
+ "fps": 30,
+ "accent": [
+  255,
+  214,
+  60
+ ],
+ "title": [
+  [
+   "GAME THỦ ",
+   "w"
+  ],
+  [
+   "PHẪN NỘ",
+   "a"
+  ],
+  [
+   " VÌ CHUYỆN GÌ?",
+   "w"
+  ]
+ ],
+ "chips": [
+  {
+   "at": 2,
+   "text": "DIỄN BIẾN"
+  },
+  {
+   "at": 4,
+   "text": "CỘNG ĐỒNG NÓI GÌ"
+  },
+  {
+   "at": 6,
+   "text": "NHÀ PHÁT HÀNH"
+  },
+  {
+   "at": 9,
+   "text": ""
+  }
+ ],
+ "shots": [
+  {
+   "img": "anh/01_hook.jpg",
+   "start": 0
+  },
+  {
+   "img": "anh/02_cau_hoi.jpg",
+   "start": 1
+  },
+  {
+   "img": "anh/03_thong_bao.jpg",
+   "start": 2
+  },
+  {
+   "img": "anh/04_gia_moi.jpg",
+   "start": 3
+  },
+  {
+   "img": "anh/05_phan_ung.jpg",
+   "start": 4
+  },
+  {
+   "img": "anh/06_binh_luan.jpg",
+   "start": 5
+  },
+  {
+   "img": "anh/07_nph_len_tieng.jpg",
+   "start": 6
+  },
+  {
+   "img": "anh/08_den_bu.jpg",
+   "start": 7,
+   "end": [
+    7,
+    "nhưng"
+   ]
+  },
+  {
+   "img": "anh/08b_chua_hai_long.jpg",
+   "start": [
+    7,
+    "nhưng"
+   ],
+   "end": 7
+  },
+  {
+   "img": "anh/09_danh_gia.jpg",
+   "start": 8
+  },
+  {
+   "img": "anh/10_cau_hoi_nguoi_xem.jpg",
+   "start": 9
+  },
+  {
+   "img": "anh/11_keu_goi.jpg",
+   "start": 10
+  }
+ ],
+ "glitch": true,
+ "d3": true
+}
